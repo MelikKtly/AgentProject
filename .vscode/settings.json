@@ -1,0 +1,8 @@
+{
+  "python.defaultInterpreterPath": "/opt/anaconda3/bin/python",
+  "python.analysis.extraPaths": [
+    "/opt/anaconda3/lib/python3.13/site-packages"
+  ],
+  "python.pythonPath": "/opt/anaconda3/bin/python",
+  "python.analysis.pythonPath": "/opt/anaconda3/bin/python"
+}
