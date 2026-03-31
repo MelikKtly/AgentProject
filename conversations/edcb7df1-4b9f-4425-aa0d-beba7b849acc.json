@@ -2,7 +2,7 @@
   "id": "edcb7df1-4b9f-4425-aa0d-beba7b849acc",
   "title": "merhaba",
   "created_at": "2026-03-31T19:46:04.225087",
-  "updated_at": "2026-03-31T19:48:02.328699",
+  "updated_at": "2026-03-31T20:01:06.043013",
   "messages": [
     {
       "id": "3438f8be-d556-44d4-8f86-2814411cbe23",
@@ -21,6 +21,78 @@
       "role": "user",
       "content": ".",
       "timestamp": "2026-03-31T19:48:02.328678"
+    },
+    {
+      "id": "36865c24-238c-40ac-84a7-0e2ca894209d",
+      "role": "user",
+      "content": "a",
+      "timestamp": "2026-03-31T19:54:09.545743"
+    },
+    {
+      "id": "f1737595-e6bd-407e-8e1a-0b687d6791f0",
+      "role": "user",
+      "content": "a",
+      "timestamp": "2026-03-31T19:54:10.678452"
+    },
+    {
+      "id": "f90f5dc2-72f7-44fa-b841-0866391bc89e",
+      "role": "user",
+      "content": "merhaba",
+      "timestamp": "2026-03-31T19:54:30.205580"
+    },
+    {
+      "id": "6b049ffc-5c3d-41b9-a09b-8a5722296c55",
+      "role": "user",
+      "content": "neden",
+      "timestamp": "2026-03-31T19:54:34.404815"
+    },
+    {
+      "id": "4c1b5399-a786-473e-b00a-f59916e05289",
+      "role": "user",
+      "content": "merhaba",
+      "timestamp": "2026-03-31T19:54:43.124125"
+    },
+    {
+      "id": "8c9910d9-3e48-49d7-91d9-6995a6f727da",
+      "role": "user",
+      "content": ".",
+      "timestamp": "2026-03-31T19:56:20.266226"
+    },
+    {
+      "id": "fd4d328b-73bb-44ab-a934-abf7a5ad1d01",
+      "role": "user",
+      "content": "merhaba",
+      "timestamp": "2026-03-31T19:58:05.093882"
+    },
+    {
+      "id": "051464f3-18db-4dd4-b3a0-d5ba52a7990d",
+      "role": "assistant",
+      "content": "Merhaba! Ne yapmak istersin?  \nİstersen seninle konuşabiliriz. Başka bir sorun var mı? 😊",
+      "timestamp": "2026-03-31T19:58:10.410452"
+    },
+    {
+      "id": "ecf8aa67-5fc6-4b97-8329-415abea8c721",
+      "role": "user",
+      "content": "Merhaba",
+      "timestamp": "2026-03-31T20:00:27.950690"
+    },
+    {
+      "id": "d59ca199-7a2a-405b-84fa-1208dc89262c",
+      "role": "assistant",
+      "content": "Merhaba! Ne yapmak istersin?  \nİstersen seninle konuşabiliriz. Başka bir sorun var mı? 😊",
+      "timestamp": "2026-03-31T20:00:30.077066"
+    },
+    {
+      "id": "3c0efffe-527b-4ca2-8a21-f766105b0bb5",
+      "role": "user",
+      "content": "Junior olarak nasıl bi yol izlemeliyim",
+      "timestamp": "2026-03-31T20:00:43.551627"
+    },
+    {
+      "id": "c307ca01-4953-4093-a4b2-b922340648b3",
+      "role": "assistant",
+      "content": "Merhaba! Junior olarak bir yol izlemek, genelde **öğrenme hızı** ve **yaklaşık bir plan** ile mümkün olur. İşte birazdan işlediğimiz noktalar:\n\n---\n\n### **1. Kodlama ve Yaratıcı Çalışma**\n- **İlk proje deneyimi** almak: Aşağıdaki gibi küçük projeler (örneğin: bir blog, bir web sayfası, bir mobil uygulama) çalıştırabilirsin.\n- **Kodlama yeterliliği** kazanmak: \n  - Temel diller (JavaScript, Python, Java, C#) öğrenmek.\n  - Kodu yazarken **kodun nasıl çalıştığını** anlamak.\n  - **Kodun mantığı** ve **kullanım durumları** hakkında bilgi edinmek.\n\n---\n\n### **2. Uygun Proje ve Yerleri**\n- **Proje deneyimi** almak: \n  - Web geliştirme (React, Angular, Node.js), mobil geliştirme (Flutter, Swift), data science (Python, R), yazılım geliştirme (Java, C#) gibi alanlarda.\n  - **Kod yazarken** diğer geliştiricilerle **yaklaşık bir çalışma** yapabilirsin.\n- **Proje yaratmak** için:\n  - **Open source projeler** (örneğin GitHub'da) çalışabilirsin.\n  - **Proje planı** hazırlamak: \"Bu proje ne amaçla yapılmış olacak?\" gibi sorularla başlayabilirsin.\n\n---\n\n### **3. Yaratıcı ve Duygusal Dikkat**\n- **Kod yazarken** aynı zamanda **yaratıcılık** ve **duygusal dikkat** göstermek.\n  - **Proje tasarımı** (örneğin, kullanıcı deneyimi, UI/UX) düşünmek.\n  - **Kodun nasıl yapıldığı** ve **kullanıcının ne anlayacağını** anlamanın önemini anlatabilirsin.\n- **Yaratıcı bir döngü** kurmak:  \n  - Proje planı → Kodlama → Test → Uygulama → Değerlendirme → Yeni proje.\n\n---\n\n### **4. Yeni Bilgi ve Sınırı Bilecek**\n- **Yeni teknolojiler** (örneğin, AI, machine learning, blockchain) öğrenmek.\n- **Yeni diller** (örneğin, Kotlin, Rust) öğrenmek.\n- **Kod yazarken** her seferinde **yeni bir bilgi** almak.\n\n---\n\n### **5. Mentorluk ve Yerler**\n- **Mentor almak** için:\n  - Büyük şirketlerde (örneğin, Google, Microsoft, Facebook) çalışabilirsin.\n  - Açık kaynak kodlar (örneğin, GitHub, Stack Overflow) üzerinde çalışabilirsin.\n- **Yeni yerler** (örneğin, Open Source proje, bir startup) çalışmak.\n\n---\n\n### **6. Sınırları Bilecek ve Öğrenme Sürecini Dikkatli Yaptığın İpucu**\n- **Kod yazarken** her seferinde **bir şey öğrenmek**.\n- **Kod yazarken** her seferinde **bir şey hata vermek**.\n- **Kod yazarken** her seferinde **bir şey değiştirmek**.\n\n---\n\n### **7. Duygusal Dikkat ve Sosyal Desteğe**\n- **Kod yazarken** diğer geliştiricilerle **yaklaşık bir çalışma** yapmak.\n- **Proje deneyimi** alırken **kullanıcı deneyimi** ve **yaratıcı çözümler** düşünmek.\n- **Kod yazarken** her seferinde **bir şey öğrenmek**.\n\n---\n\n### **8. Yeni Bir Şey Oluşturmak**\n- Her seferinde **bir şey yeni** yapmak: \n  - Bir proje.\n  - Bir kod.\n  - Bir koda.\n  - Bir deneyim.\n- **Yeni bir şey** yapmak, **kodun nasıl yapıldığını** anlamanın en güzel yoludur.\n\n---\n\n### **Sonuç:**\nJunior olarak, **kod yazmak, yaratmak, öğrenmek ve hata yapmak** gibi süreçleri sürekli yapman gerekir. Her seferinde **bir şey öğrenmek** ve **bir şey hata etmek** gibi durumlar, **kodun nasıl yapıldığını** anlamanın en güzel yoludur. \n\nİstersen, bir konu veya bir projeyi örnek verip detaylı olarak anlatabilirim! 😊",
+      "timestamp": "2026-03-31T20:01:06.043000"
     }
   ]
 }

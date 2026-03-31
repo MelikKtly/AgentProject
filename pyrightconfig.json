@@ -1,9 +1,6 @@
 {
-  "venvPath": "/opt/anaconda3",
+  "venvPath": ".",
+  "venv": ".venv",
   "pythonVersion": "3.13",
-  "pythonPlatform": "Darwin",
-  "extraPaths": [
-    "/opt/anaconda3/lib/python3.13/site-packages"
-  ],
   "typeCheckingMode": "off"
 }
