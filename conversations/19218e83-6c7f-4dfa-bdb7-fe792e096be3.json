@@ -1,7 +1,20 @@
 {
   "id": "19218e83-6c7f-4dfa-bdb7-fe792e096be3",
-  "title": "Yeni Konuşma",
+  "title": "Merhaba bana Fullstack ve AI developer olmam için …",
   "created_at": "2026-03-31T20:01:08.631400",
-  "updated_at": "2026-03-31T20:01:08.631400",
-  "messages": []
+  "updated_at": "2026-03-31T20:07:20.376020",
+  "messages": [
+    {
+      "id": "31858621-a436-47f0-8f23-fa38e29c26dd",
+      "role": "user",
+      "content": "Merhaba bana Fullstack ve AI developer olmam için bi yol haritası çıkarır mısın",
+      "timestamp": "2026-03-31T20:06:52.893891"
+    },
+    {
+      "id": "7c22abf8-8f40-4611-aaf2-1e2aa3b589e8",
+      "role": "assistant",
+      "content": "İşte Fullstack ve AI alanında bilgi sahibi olmak için gerekli olan yol haritası:\n\n---\n\n### 🧠 **1. Temel Bilgi ve Konular**\n- **İngilizce (gerekirse)**:  \n  - Programlama temelleri (Python, JavaScript, C#)  \n  - Veri yapıları (Dictionaries, Lists, Tuples)  \n  - Fonksiyonlar ve sınıflar  \n  - Yazılım geliştirme süreçleri (planning, testing, deployment)  \n  - Git ve version control  \n- **Türkçe (gerekirse)**:  \n  - Diziler, fonksiyonlar, veri yapıları  \n  - Yazılım geliştirme süreçleri  \n  - Git ve version control  \n\n---\n\n### 📚 **2. Fullstack Geliştirme (Frontend + Backend)**\n#### 🌐 **Frontend (Web Arayüzleri)**\n- **Temel Kavramlar**:\n  - HTML (Yazılar), CSS (Stili), JavaScript (Çevirge)  \n  - Frameworks: React, Vue.js (JavaScript), Angular (TypeScript)  \n  - State Management (React Context API, Redux)  \n- **Önerilen Dersler**:\n  - [React](https://react.dev)  \n  - [Vue.js](https://vuejs.org)  \n  - [JavaScript (MDN)](https://developer.mozilla.org)  \n\n#### 🧱 **Backend (Server ve Veri Tabanları)**\n- **Temel Kavramlar**:\n  - Node.js (Express, NestJS), Python (Django, Flask), PHP (Laravel)  \n  - Veri tabanları: MySQL, PostgreSQL, MongoDB  \n  - API (REST, GraphQL)  \n- **Önerilen Dersler**:\n  - [Node.js](https://nodejs.org)  \n  - [Python (Django)](https://djangoproject.com)  \n  - [MongoDB](https://mongodb.com)  \n\n#### 📦 **Veri ve API Uygulamaları**\n- **Temel Kavramlar**:\n  - Veri işleme (JSON, CSV)  \n  - API geliştirme (curl, Postman)  \n  - API testi (Unit testing, integration testing)  \n\n---\n\n### 🧠 **3. AI ve Machine Learning**\n#### 📚 **Temel Kavramlar**\n- **Python (gerekirse)**:  \n  - Matematik (NumPy, SciPy)  \n  - Veri işleme (Pandas)  \n  - Modelleme (Scikit-learn, TensorFlow, PyTorch)  \n- **Önerilen Dersler**:\n  - [Python (NumPy, Pandas)](https://pandas.pydata.org)  \n  - [TensorFlow](https://www.tensorflow.org)  \n  - [PyTorch](https://pytorch.org)  \n\n#### 🧠 **AI Uygulamaları**\n- **Temel Kavramlar**:\n  - Öğrenme (supervised, unsupervised)  \n  - Algoritmalar (k-NN, SVM, Random Forest)  \n  - Veri seti yönetimi (data cleaning, feature engineering)  \n- **Önerilen Proje**:\n  - Ürün önerme sistemi (collaborative filtering)  \n  - Döviz kursu tahmini (time series)  \n  - Yazar tespiti (NLP)  \n\n---\n\n### 📚 **4. Uygulama ve Uzmanlık**\n- **Proje Yapma**:\n  - Web uygulamaları (Todo, Blog, E-Ticaret)  \n  - AI uygulamaları (öngörme, konuşma, metin özetleme)  \n- **Önerilen Kaynaklar**:\n  - [FreeCodeCamp](https://www.freecodecamp.org)  \n  - [Coursera](https://www.coursera.org)  \n  - [Kaggle](https://www.kaggle.com)  \n  - [GitHub](https://github.com)  \n\n---\n\n### 🧩 **5. Uzmanlık ve Gelişim**\n- **Uzmanlık**:\n  - Fullstack (Frontend + Backend)  \n  - AI (ML, NLP, Deep Learning)  \n- **Gelişim**:\n  - Daha yüksek teknolojiler (AI/ML, blockchain, IoT)  \n  - Dallanma (AI engineer, data scientist, DevOps)  \n  - Döviz kuruluşları, e-ticaret, mobil uygulamalar  \n\n---\n\n### 📈 **6. Kullanıcıya Duyarlılık (Soft Skills)**\n- **Kolayca öğrenme**  \n- **Yazılım geliştirme süreçlerini anlama**  \n- **Uzmanlıkla ilgili sorumluluklar**  \n- **Yazılımın kullanıcı deneyimi (UX/UI) üzerinde etkisi**  \n\n---\n\n### 📌 **Önerilen İpucu**\n- **Her 2 hafta bir proje yapın** (örneğin: bir e-ticaret sitesi veya AI uygulaması).  \n- **Görsel programlama (React, Flutter) ile başlayın**.  \n- **AI ile ilgili konulara dair kendi projesi kurun** (örneğin: bir metin özetleme algoritması).  \n\n---\n\n### 🎯 **Sonuç**\nBu yol haritası, Fullstack ve AI alanında bilgi sahibi olmak için gerekli olan temel bilgi, uygulama ve gelişim sürecini kapsıyor. Her bir aşamada **pratik yapmak** ve **yeni teknolojileri öğrenmek** çok önemlidir. Başka bir sorunuz varsa, bizimle açıklayalım! 🚀",
+      "timestamp": "2026-03-31T20:07:20.376011"
+    }
+  ]
 }
