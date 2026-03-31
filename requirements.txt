@@ -1,0 +1,7 @@
+fastapi
+uvicorn[standard]
+langchain-ollama
+langchain-core
+langgraph
+typing_extensions
+python-dotenv

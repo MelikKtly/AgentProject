@@ -1,0 +1,14 @@
+{
+  "id": "edcb7df1-4b9f-4425-aa0d-beba7b849acc",
+  "title": "merhaba",
+  "created_at": "2026-03-31T19:46:04.225087",
+  "updated_at": "2026-03-31T19:46:15.349125",
+  "messages": [
+    {
+      "id": "3438f8be-d556-44d4-8f86-2814411cbe23",
+      "role": "user",
+      "content": "merhaba",
+      "timestamp": "2026-03-31T19:46:15.349103"
+    }
+  ]
+}
