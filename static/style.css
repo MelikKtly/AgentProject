@@ -21,12 +21,16 @@
   --user-bubble:   linear-gradient(135deg, #6e56ff 0%, #9f7aea 100%);
   --ai-bubble-bg:  #1e2130;
 
+  --memory-glow:   rgba(168,85,247,0.15);
+  --memory-border: rgba(168,85,247,0.25);
+  --memory-bg:     rgba(168,85,247,0.06);
+
   --radius-sm:  6px;
   --radius-md:  12px;
   --radius-lg:  18px;
 
   --sidebar-w:  280px;
-  --prompt-w:   320px;
+  --prompt-w:   340px;
   --font: 'Inter', system-ui, sans-serif;
 }
 
@@ -442,32 +446,82 @@ body {
 .btn-send:hover:not(:disabled) { background: #7c68ff; transform: scale(1.05); }
 .btn-send:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
 
-/* ── RIGHT: System Prompt ───────────────────────────────────── */
-.prompt-header {
+/* ══════════════════════════════════════════════════════════════
+   RIGHT PANEL — Tab System (System Prompt + Memory)
+   ══════════════════════════════════════════════════════════════ */
+
+/* Tab Bar */
+.right-tab-bar {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 20px 18px 14px;
   border-bottom: 1px solid var(--border);
+  background: var(--bg-panel);
 }
 
-.prompt-title {
+.right-tab {
+  flex: 1;
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 13px;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 12px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  white-space: nowrap;
+}
+
+.right-tab:hover {
+  color: var(--text-secondary);
+  background: var(--bg-hover);
+}
+
+.right-tab.active {
+  color: var(--accent-2);
+}
+
+.right-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 16px;
+  right: 16px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px 2px 0 0;
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+.memory-count-badge {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: var(--accent);
+  color: #fff;
   font-weight: 700;
-  color: var(--text-primary);
-  letter-spacing: 0.3px;
+  min-width: 18px;
+  text-align: center;
+  line-height: 1.5;
 }
 
-.prompt-status {
-  font-size: 11px;
-  color: #4ade80;
-  font-weight: 500;
-  transition: opacity 0.3s;
+/* Tab Content */
+.right-tab-content {
+  display: none;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
 }
 
+.right-tab-content.active {
+  display: flex;
+}
+
+/* ── System Prompt Tab ─────────────────────────────────────── */
 .prompt-body {
   flex: 1;
   display: flex;
@@ -499,18 +553,27 @@ body {
 
 .prompt-footer {
   display: flex;
+  align-items: center;
   gap: 8px;
   padding: 12px 14px;
   border-top: 1px solid var(--border);
 }
 
+.prompt-status {
+  font-size: 11px;
+  color: #4ade80;
+  font-weight: 500;
+  transition: opacity 0.3s;
+  flex-shrink: 0;
+  margin-right: auto;
+}
+
 .btn-primary, .btn-secondary {
-  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 10px;
+  padding: 10px 16px;
   border-radius: var(--radius-md);
   font-size: 13px;
   font-weight: 600;
@@ -518,6 +581,7 @@ body {
   cursor: pointer;
   border: none;
   transition: all 0.2s;
+  white-space: nowrap;
 }
 
 .btn-primary {
@@ -567,4 +631,139 @@ body {
   position: absolute;
   left: 0;
   color: var(--accent-2);
+}
+
+/* ── Memory Tab ────────────────────────────────────────────── */
+.memory-header-info {
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.memory-info-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.memory-header-info p {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.memory-list-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+}
+
+/* Memory empty state */
+.memory-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+  text-align: center;
+  gap: 8px;
+  animation: fadeIn 0.4s ease;
+}
+
+.memory-empty-icon {
+  font-size: 32px;
+  filter: drop-shadow(0 0 12px var(--accent-glow));
+}
+
+.memory-empty-state p {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.memory-empty-state span {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Memory Card */
+.memory-card {
+  background: var(--memory-bg);
+  border: 1px solid var(--memory-border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  position: relative;
+  transition: all 0.2s ease;
+  animation: memorySlideIn 0.3s ease;
+}
+
+@keyframes memorySlideIn {
+  from { opacity: 0; transform: translateX(8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.memory-card:hover {
+  border-color: rgba(168,85,247,0.4);
+  box-shadow: 0 2px 12px var(--memory-glow);
+  background: rgba(168,85,247,0.09);
+}
+
+.memory-card-text {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-primary);
+  padding-right: 24px;
+  word-break: break-word;
+}
+
+.memory-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.memory-card-date {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.memory-card-delete {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  opacity: 0;
+  transition: all 0.15s;
+}
+
+.memory-card:hover .memory-card-delete {
+  opacity: 1;
+}
+
+.memory-card-delete:hover {
+  color: #ff6b6b;
+  background: rgba(255,107,107,0.12);
+}
+
+/* Memory card removing animation */
+.memory-card.removing {
+  animation: memoryFadeOut 0.3s ease forwards;
+}
+
+@keyframes memoryFadeOut {
+  to { opacity: 0; transform: translateX(-10px); height: 0; padding: 0; margin: 0; border: 0; overflow: hidden; }
 }

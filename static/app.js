@@ -18,11 +18,32 @@ const systemPromptEl  = document.getElementById('system-prompt-input');
 const btnSavePrompt   = document.getElementById('btn-save-prompt');
 const btnResetPrompt  = document.getElementById('btn-reset-prompt');
 const promptStatus    = document.getElementById('prompt-status');
+const memoryListEl    = document.getElementById('memory-list-container');
+const memoryEmptyEl   = document.getElementById('memory-empty-state');
+const memoryBadge     = document.getElementById('memory-count-badge');
+
+// ── Tab System ───────────────────────────────
+document.querySelectorAll('.right-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    // Deactivate all
+    document.querySelectorAll('.right-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.right-tab-content').forEach(c => c.classList.remove('active'));
+    // Activate clicked
+    tab.classList.add('active');
+    const targetId = tab.dataset.tab;
+    document.getElementById(targetId).classList.add('active');
+    // Refresh memories when switching to memory tab
+    if (targetId === 'memory-tab') {
+      loadMemories();
+    }
+  });
+});
 
 // ── Init ─────────────────────────────────────
 (async () => {
   await loadConversations();
   await loadSystemPrompt();
+  await loadMemories();
 })();
 
 // ── Conversation List ─────────────────────────
@@ -216,6 +237,9 @@ async function sendMessage() {
   isStreaming = false;
   btnSend.disabled = !messageInput.value.trim();
   scrollToBottom();
+
+  // Refresh memories after each message exchange (with a small delay to let mem0 process)
+  setTimeout(() => loadMemories(), 1500);
 }
 
 // ── Message Rendering ─────────────────────────
@@ -286,6 +310,99 @@ function showPromptStatus(msg) {
   promptStatus.textContent = msg;
   promptStatus.style.opacity = '1';
   setTimeout(() => { promptStatus.style.opacity = '0'; }, 2500);
+}
+
+// ── Memory Functions ──────────────────────────
+async function loadMemories() {
+  try {
+    const res = await fetch(`${API}/api/memories`);
+    const data = await res.json();
+    const memories = data.memories || [];
+    renderMemories(memories);
+    updateMemoryBadge(memories.length);
+  } catch (e) {
+    console.error('Anılar yüklenemedi:', e);
+  }
+}
+
+function renderMemories(memories) {
+  // Clear existing memory cards (but keep empty state element)
+  const existingCards = memoryListEl.querySelectorAll('.memory-card');
+  existingCards.forEach(card => card.remove());
+
+  if (!memories.length) {
+    if (memoryEmptyEl) memoryEmptyEl.style.display = 'flex';
+    return;
+  }
+
+  if (memoryEmptyEl) memoryEmptyEl.style.display = 'none';
+
+  memories.forEach(mem => {
+    const text = mem.memory || mem.text || '';
+    const id = mem.id || '';
+    const createdAt = mem.created_at || mem.timestamp || '';
+
+    const card = document.createElement('div');
+    card.className = 'memory-card';
+    card.dataset.id = id;
+
+    let dateStr = '';
+    if (createdAt) {
+      try {
+        const d = new Date(createdAt);
+        dateStr = d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', year: 'numeric' });
+      } catch { dateStr = ''; }
+    }
+
+    card.innerHTML = `
+      <div class="memory-card-text">${escHtml(text)}</div>
+      <div class="memory-card-meta">
+        <span class="memory-card-date">${dateStr}</span>
+      </div>
+      <button class="memory-card-delete" title="Bu anıyı sil">✕</button>
+    `;
+
+    card.querySelector('.memory-card-delete').addEventListener('click', (e) => {
+      e.stopPropagation();
+      deleteMemory(id, card);
+    });
+
+    memoryListEl.appendChild(card);
+  });
+}
+
+async function deleteMemory(memoryId, cardEl) {
+  if (!confirm('Bu anıyı silmek istediğinizden emin misiniz?')) return;
+
+  // Add removing animation
+  cardEl.classList.add('removing');
+
+  try {
+    await fetch(`${API}/api/memories/${memoryId}`, { method: 'DELETE' });
+
+    // Wait for animation then remove
+    setTimeout(() => {
+      cardEl.remove();
+      // Check if empty
+      const remaining = memoryListEl.querySelectorAll('.memory-card');
+      if (!remaining.length && memoryEmptyEl) {
+        memoryEmptyEl.style.display = 'flex';
+      }
+      loadMemories(); // Refresh to update badge count
+    }, 300);
+  } catch (e) {
+    console.error('Anı silinemedi:', e);
+    cardEl.classList.remove('removing');
+  }
+}
+
+function updateMemoryBadge(count) {
+  if (count > 0) {
+    memoryBadge.textContent = count;
+    memoryBadge.style.display = 'inline-block';
+  } else {
+    memoryBadge.style.display = 'none';
+  }
 }
 
 // ── Helpers ───────────────────────────────────

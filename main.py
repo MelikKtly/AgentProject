@@ -10,6 +10,7 @@ from pydantic import BaseModel
 
 import storage
 import agent
+import memory as mem
 
 app = FastAPI(title="Agent Chat UI")
 
@@ -93,7 +94,7 @@ async def chat(req: ChatRequest):
     full_response = []
 
     async def event_stream():
-        async for chunk in agent.stream_chat(history, system_prompt):
+        async for chunk in agent.stream_chat(history, system_prompt, user_id="default_user"):
             full_response.append(chunk)
             data = json.dumps({"chunk": chunk}, ensure_ascii=False)
             yield f"data: {data}\n\n"
@@ -119,4 +120,22 @@ async def get_system_prompt():
 @app.put("/api/system-prompt")
 async def update_system_prompt(req: SystemPromptRequest):
     storage.save_system_prompt(req.prompt)
+    return {"ok": True}
+
+
+# ─── Memory Endpoints ──────────────────────────────────────────────────────────
+
+@app.get("/api/memories")
+async def get_memories():
+    """Tüm anıları getir."""
+    memories = mem.get_all_memories(user_id="default_user")
+    return {"memories": memories}
+
+
+@app.delete("/api/memories/{memory_id}")
+async def delete_memory(memory_id: str):
+    """Belirli bir anıyı sil."""
+    ok = mem.delete_memory(memory_id)
+    if not ok:
+        raise HTTPException(status_code=404, detail="Anı bulunamadı veya silinemedi")
     return {"ok": True}
